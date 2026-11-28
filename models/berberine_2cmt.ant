@@ -1,0 +1,32 @@
+// Two-compartment oral PK model for berberine (illustrative parameters)
+// Units: time in hours, amounts in mg, volumes in L, concentrations in mg/L
+//
+// gut    : absorption depot (only the bioavailable fraction F*dose enters it)
+// Vc     : central compartment (plasma and well-perfused tissue)
+// Vp     : peripheral compartment (slowly equilibrating tissue)
+// sink   : bookkeeping box that collects eliminated drug, used for mass balance checks
+
+compartment gut = 1, Vc = 60, Vp = 200, sink = 1
+
+species A_gut in gut     // amount in absorption depot (mg)
+species C in Vc          // central concentration (mg/L)
+species Cp in Vp         // peripheral concentration (mg/L)
+species A_elim in sink   // cumulative amount eliminated (mg)
+
+// Parameters
+dose = 500     // oral dose (mg)
+F    = 0.05    // oral bioavailability (fraction)
+ka   = 1.0     // first-order absorption rate constant (1/h)
+CL   = 30      // clearance from central compartment (L/h)
+Q    = 20      // inter-compartmental clearance (L/h)
+
+// Initial conditions
+A_gut  = F*dose
+C      = 0
+Cp     = 0
+A_elim = 0
+
+// Reactions (rates in mg/h)
+J_abs:  A_gut -> C;      ka*A_gut
+J_dist: C -> Cp;         Q*(C - Cp)
+J_elim: C -> A_elim;     CL*C
