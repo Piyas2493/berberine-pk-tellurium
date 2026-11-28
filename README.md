@@ -5,10 +5,8 @@ Tellurium / libRoadRunner and exported to SBML. The repo also contains three com
 problems, each with an oracle (reference solution) and a validator that accepts correct answers
 and rejects common mistakes.
 
-This project sits next to my all-atom molecular dynamics work on berberine and a mammalian
-plasma membrane. The MD work looks at how berberine meets the membrane at the molecular level.
-This repo looks at the whole-body side: how much reaches the blood, how long it stays, and how
-dosing changes exposure.
+The goal is to look at the whole-body side of berberine: how much reaches the blood, how long it
+stays, and how dosing changes exposure.
 
 ## Model
 
@@ -90,7 +88,7 @@ figures/    generated plots
 - Fit F, ka, CL, Q, Vc and Vp to published berberine concentration-time data
 - Add enterohepatic recirculation, which is reported for berberine
 - Add a problem on multiple-dose accumulation to steady state
-- Link membrane permeation estimates from the MD simulations to the absorption rate ka
+- Relate the absorption rate ka to published permeability data
 
 ## License
 
