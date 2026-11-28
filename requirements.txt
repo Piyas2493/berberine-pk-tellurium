@@ -1,0 +1,4 @@
+tellurium>=2.2
+numpy
+matplotlib
+pytest
